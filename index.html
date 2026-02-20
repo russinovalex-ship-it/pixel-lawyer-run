@@ -13,13 +13,13 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html {
             height: 100%;
-            height: -webkit-fill-available; /* Для iOS Safari */
+            height: -webkit-fill-available;
         }
-        body { 
-            width: 100%; 
+        body {
+            width: 100%;
             min-height: 100vh;
-            min-height: -webkit-fill-available; /* Для iOS Safari */
-            font-family: 'Press Start 2P', monospace; 
+            min-height: -webkit-fill-available;
+            font-family: 'Press Start 2P', monospace;
             background: #FFFFFF;
             display: flex;
             justify-content: center;
@@ -41,14 +41,14 @@
             justify-content: center;
             background: #FFFFFF;
         }
-        .screen { 
-            display: none; 
-            width: 100%; 
-            height: 100%; 
-            flex-direction: column; 
-            align-items: center; 
-            justify-content: center; 
-            overflow-y: auto; 
+        .screen {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
             overflow-x: hidden;
             padding: 10px;
             box-sizing: border-box;
@@ -63,7 +63,7 @@
             font-size: 3rem;
             color: #000000;
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 10px;
             animation: blink 0.3s infinite;
             text-shadow: 2px 2px 0px #DDDDDD;
         }
@@ -74,14 +74,29 @@
         .tagline {
             font-size: 0.8rem;
             color: #000000;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
             text-align: center;
+        }
+        /* High score display on menu */
+        .highscore-display {
+            font-size: 0.6rem;
+            color: #FFD700;
+            border: 2px solid #FFD700;
+            padding: 6px 14px;
+            background: #FFFBEA;
+            margin-bottom: 14px;
+            text-align: center;
+            box-shadow: 2px 2px 0px #FFD700;
         }
         .career-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-            margin-bottom: 30px;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        /* 5-я карьера занимает всю строку */
+        .career-grid .career-btn:last-child:nth-child(odd) {
+            grid-column: 1 / -1;
         }
         .career-btn {
             width: 150px;
@@ -95,7 +110,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 8px;
             box-shadow: 3px 3px 0px #000000;
             transition: all 0.1s;
         }
@@ -106,6 +121,7 @@
         .career-emoji { font-size: 2rem; }
         .career-name { font-weight: bold; }
         .career-diff { font-size: 0.5rem; color: #666666; }
+        .career-best { font-size: 0.45rem; color: #FFD700; }
 
         /* WARNING SCREEN */
         .warning-box {
@@ -171,11 +187,12 @@
             align-items: center;
             font-size: 0.7rem;
             background: #FFFFFF;
-            flex-shrink: 0; /* Не сжимается */
+            flex-shrink: 0;
         }
         .game-stats {
             display: flex;
             gap: 15px;
+            flex-wrap: wrap;
         }
         .stat {
             border: 2px solid #000000;
@@ -186,6 +203,26 @@
         .stat.money {
             border-color: #FFD700;
             color: #FFD700;
+        }
+        /* Power-up status indicators */
+        .stat.shield-active {
+            border-color: #00BFFF;
+            color: #00BFFF;
+            animation: pulse-border 0.5s infinite alternate;
+        }
+        .stat.slow-active {
+            border-color: #AA00FF;
+            color: #AA00FF;
+            animation: pulse-border 0.5s infinite alternate;
+        }
+        .stat.double-active {
+            border-color: #FF6600;
+            color: #FF6600;
+            animation: pulse-border 0.5s infinite alternate;
+        }
+        @keyframes pulse-border {
+            from { opacity: 1; }
+            to   { opacity: 0.4; }
         }
         .career-info {
             font-size: 0.75rem;
@@ -209,12 +246,12 @@
             background: #FFFFFF;
             margin: 0;
             box-shadow: none;
-            min-height: 200px; /* Минимальная высота для мобильных */
+            min-height: 200px;
             width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            touch-action: none; /* Отключаем жесты для canvas */
+            touch-action: none;
             overflow: hidden;
         }
         canvas {
@@ -237,7 +274,7 @@
             text-align: center;
             font-size: 0.65rem;
             background: #FFFFFF;
-            flex-shrink: 0; /* Не сжимается */
+            flex-shrink: 0;
         }
 
         /* GAMEOVER */
@@ -269,6 +306,9 @@
             padding-bottom: 10px;
             border-bottom: 1px solid #CCCCCC;
         }
+        .stat-line.new-record {
+            color: #FFD700;
+        }
         .gameover-quote {
             font-size: 0.8rem;
             color: #FF0000;
@@ -288,15 +328,15 @@
         @media (max-width: 768px) {
             .title-main {
                 font-size: 2rem;
-                margin-bottom: 15px;
+                margin-bottom: 10px;
             }
             .tagline {
                 font-size: 0.6rem;
-                margin-bottom: 20px;
+                margin-bottom: 15px;
             }
             .career-grid {
-                gap: 15px;
-                margin-bottom: 20px;
+                gap: 12px;
+                margin-bottom: 15px;
             }
             .career-btn {
                 width: 120px;
@@ -349,7 +389,6 @@
             }
         }
 
-        /* Оптимизация для очень маленьких экранов */
         @media (max-width: 480px) {
             .title-main {
                 font-size: 1.5rem;
@@ -391,8 +430,7 @@
                 font-size: 0.4rem;
             }
         }
-        
-        /* Оптимизация для альбомной ориентации на мобильных */
+
         @media (max-width: 768px) and (orientation: landscape) {
             .game-header {
                 padding: 3px 6px;
@@ -421,7 +459,6 @@
             }
         }
 
-        /* Предотвращение выделения текста на мобильных */
         * {
             -webkit-tap-highlight-color: transparent;
             -webkit-touch-callout: none;
@@ -435,6 +472,7 @@
         <!-- MENU SCREEN -->
         <div class="screen menu-screen active">
             <div class="title-main">PIXEL<br>LAWYER<br>RUN</div>
+            <div class="highscore-display" id="globalHighscore">🏆 РЕКОРД: 0</div>
             <div class="career-grid" id="careerGrid"></div>
             <div class="tagline"> В нашем ТГ канале новости и обзоры технологий для юриста ⬇️ </div>
             <a href="https://t.me/techforlaw" target="_blank" style="border: 2px solid #000000; padding: 10px 20px; font-size: 0.7rem; color: #000000; text-decoration: none; background: #FFFFFF; box-shadow: 2px 2px 0px #000000;">TG: @techforlaw</a>
@@ -463,6 +501,7 @@
                     <div class="stat">❤️ <span id="lives">3</span></div>
                     <div class="stat">📈 <span id="score">0</span></div>
                     <div class="stat money">💰 $<span id="money">0</span></div>
+                    <div class="stat" id="powerupStat" style="display:none"></div>
                 </div>
                 <div class="career-info">
                     <div id="careerName"></div>
@@ -471,7 +510,7 @@
                 <button class="exit-btn" onclick="backToMenu()">EXIT</button>
             </div>
             <div class="game-canvas" id="gameCanvas"></div>
-            <div class="game-footer">🎮 СПЕЙС / КЛИК = ПРЫГАЙ 💰 СОБИРАЙ ДЕНЬГИ</div>
+            <div class="game-footer">🎮 СПЕЙС / КЛИК = ПРЫГАЙ &nbsp; 💎 БОНУСЫ ДАЮТ СУПЕРСИЛЫ</div>
         </div>
 
         <!-- GAMEOVER SCREEN -->
@@ -489,10 +528,39 @@
     </div>
 
     <script>
-        // ========== CONFIGURATION ==========
+        // ========== TELEGRAM ==========
         const tg = window.Telegram.WebApp;
-tg.expand(); // Команда, чтобы игра открылась на полный экран
-    const canvas = document.getElementById('gameCanvas');
+        tg.expand();
+
+        // ========== HIGH SCORE ==========
+        const HS_KEY = 'plr_highscores';
+
+        function loadHighScores() {
+            try {
+                return JSON.parse(localStorage.getItem(HS_KEY)) || {};
+            } catch(e) { return {}; }
+        }
+
+        function saveHighScore(careerKey, score) {
+            const hs = loadHighScores();
+            if (!hs[careerKey] || score > hs[careerKey]) {
+                hs[careerKey] = score;
+                localStorage.setItem(HS_KEY, JSON.stringify(hs));
+                return true; // новый рекорд
+            }
+            return false;
+        }
+
+        function getHighScore(careerKey) {
+            return loadHighScores()[careerKey] || 0;
+        }
+
+        function getGlobalHighScore() {
+            const hs = loadHighScores();
+            return Object.values(hs).reduce((a, b) => Math.max(a, b), 0);
+        }
+
+        // ========== CONFIGURATION ==========
         const CAREERS = {
             inhouse: {
                 name: 'ИНХАУС', emoji: '💼',
@@ -501,7 +569,7 @@ tg.expand(); // Команда, чтобы игра открылась на по
                 difficulty: 1.0, moneyMulti: 1.0,
                 levels: ['Младший спец', 'Спец', 'Вед. спец', 'Гл. спец', 'Рук. направления', 'Рук. подразделения', 'Зам ГД', 'ГД'],
                 obstacles: ['doc', 'pc', 'email', 'phone', 'papers', 'coffee', 'printer', 'boss', 'deadline', 'ppt'],
-                quotes: [ 'Вы попали под сокращение', 'Бюджет на юристов не согласован', 'Вы не прошли испытательный срок', 'Ошибка 404: Юрист not found', 'Слишком много правок', 'Exel заменили на отечественное ПО' ]
+                quotes: ['Вы попали под сокращение', 'Бюджет на юристов не согласован', 'Вы не прошли испытательный срок', 'Ошибка 404: Юрист not found', 'Слишком много правок', 'Exel заменили на отечественное ПО']
             },
             consulting: {
                 name: 'КОНСАЛТИНГ', emoji: '📊',
@@ -510,7 +578,7 @@ tg.expand(); // Команда, чтобы игра открылась на по
                 difficulty: 1.8, moneyMulti: 5.0,
                 levels: ['Стажёр', 'Младший юрист', 'Юрист', 'Старший юрист', 'Советник', 'Младший партнер', 'Партнёр', 'Старший партнер'],
                 obstacles: ['partner', 'ppt', 'papers', 'phone', 'coffee', 'deadline', 'printer', 'client'],
-                quotes: [ 'Вы выгорели!', 'Вы не выполнили KPI!', 'Вы не понравились партнеру', 'Вы не сделали презентацию к понедельнику!', 'ChatGPT вас заменил!', 'Дедлайн был вчера!'] 
+                quotes: ['Вы выгорели!', 'Вы не выполнили KPI!', 'Вы не понравились партнеру', 'Вы не сделали презентацию к понедельнику!', 'ChatGPT вас заменил!', 'Дедлайн был вчера!']
             },
             gov: {
                 name: 'ГОССЛУЖБА', emoji: '🏛️',
@@ -524,11 +592,54 @@ tg.expand(); // Команда, чтобы игра открылась на по
             private: {
                 name: 'ЧАСТНАЯ', emoji: '🚀',
                 warning: 'Вы рискуете умереть в нищете, зато нет начальника (но есть налоги)!',
-                disclaimer: 'Свобода есть, но клиентов нет. Налоговая не спит. ',
+                disclaimer: 'Свобода есть, но клиентов нет. Налоговая не спит.',
                 difficulty: 2, moneyMulti: 1.0,
                 levels: ['Самозанятый', 'ИП', 'ИП с сотрудниками', 'Открыл ООО', 'Попал в рейтинг "Право 3000"'],
                 obstacles: ['tax', 'money', 'client', 'pc', 'bills', 'deadline'],
                 quotes: ['Клиент не заплатил', 'Пришла налоговая', 'Вам нечем платить зарплату', 'К вам пришла трудовая инспекция', 'Вы банкрот! (хорошо, что вы знаете что делать, да?)', 'Вам нечем платить за аренду', 'Ввели адвокатскую монополию!', 'От вас ушел основной клиент', 'Сарафанное радио сломалось']
+            },
+            arbitration: {
+                name: 'АРБИТРАЖ', emoji: '⚖️',
+                warning: 'Добро пожаловать в арбитраж! Здесь всё решает скорость мышления и толщина тома дела.',
+                disclaimer: 'Ни один кредитор не знает вашего имени. Зато конкурсная масса — знает.',
+                difficulty: 1.5, moneyMulti: 3.0,
+                levels: ['Помощник', 'Советник', 'Арбитражный управляющий', 'Временный управляющий', 'Конкурсный управляющий', 'Финансовый управляющий', 'Управляющий-легенда'],
+                obstacles: ['doc', 'papers', 'boss', 'deadline', 'phone', 'safe', 'money', 'tax'],
+                quotes: [
+                    'Кредитор оспорил сделку!',
+                    'Суд не принял ваше заявление',
+                    'Должник вывел активы ночью',
+                    'СРО отозвала лицензию',
+                    'Конкурсная масса — ноль рублей',
+                    'Суд перенёс заседание в 99-й раз',
+                    'Вас привлекли к субсидиарной ответственности',
+                    'Всё имущество оказалось в залоге'
+                ]
+            }
+        };
+
+        // ========== POWER-UPS CONFIG ==========
+        const POWERUPS = {
+            shield: {
+                emoji: '🛡️',
+                label: 'ЩИТ',
+                color: '#00BFFF',
+                duration: 8000,
+                description: 'Защита от одного удара'
+            },
+            slow: {
+                emoji: '⏱️',
+                label: 'ЗАМЕДЛЕНИЕ',
+                color: '#AA00FF',
+                duration: 6000,
+                description: 'Препятствия замедляются'
+            },
+            double: {
+                emoji: '💎',
+                label: 'x2 ДЕНЬГИ',
+                color: '#FF6600',
+                duration: 10000,
+                description: 'Двойной доход с монет'
             }
         };
 
@@ -536,11 +647,9 @@ tg.expand(); // Команда, чтобы игра открылась на по
         const ASSETS_PATH = './assets/obstacles/';
         let loadedImages = {};
 
-        // Маппинг имён препятствий на реальные имена файлов
         const OBSTACLE_FILE_MAP = {
             'pc': 'computer',
             'ppt': 'powerpoint'
-            // Если имя совпадает, маппинг не нужен
         };
 
         function getImageFileName(obstacleName) {
@@ -548,40 +657,21 @@ tg.expand(); // Команда, чтобы игра открылась на по
         }
 
         function loadImage(name) {
-            return new Promise((resolve, reject) => {
+            return new Promise((resolve) => {
                 const fileName = getImageFileName(name);
                 const img = new Image();
-                img.onload = () => {
-                    loadedImages[name] = img;
-                    console.log(`✓ Loaded: ${fileName}.png (${name})`);
-                    resolve(img);
-                };
-                img.onerror = () => {
-                    console.warn(`✗ Not found: ${ASSETS_PATH}${fileName}.png`);
-                    loadedImages[name] = null; // Помечаем как не загруженное
-                    resolve(null); // Разрешаем промис, чтобы не блокировать загрузку других
-                };
-                // Убираем crossOrigin для локальных файлов
+                img.onload = () => { loadedImages[name] = img; resolve(img); };
+                img.onerror = () => { loadedImages[name] = null; resolve(null); };
                 img.src = ASSETS_PATH + fileName + '.png';
             });
         }
 
         async function preloadAssets() {
-            // Собираем все уникальные имена препятствий из всех карьер
             const obstacleNames = new Set();
             Object.values(CAREERS).forEach(career => {
                 career.obstacles.forEach(obs => obstacleNames.add(obs));
             });
-            
-            const namesArray = Array.from(obstacleNames);
-            console.log(`Загрузка ${namesArray.length} изображений препятствий...`);
-            
-            // Загружаем все изображения параллельно
-            const loadPromises = namesArray.map(name => loadImage(name));
-            await Promise.all(loadPromises);
-            
-            const loadedCount = Object.values(loadedImages).filter(img => img !== null).length;
-            console.log(`Загружено: ${loadedCount}/${namesArray.length} изображений`);
+            await Promise.all(Array.from(obstacleNames).map(name => loadImage(name)));
         }
 
         // ========== GAME STATE ==========
@@ -597,24 +687,103 @@ tg.expand(); // Команда, чтобы игра открылась на по
             timeStart: 0,
             canvas: null,
             ctx: null,
-            gameActive: false
+            gameActive: false,
+            // Power-up state
+            activePowerup: null,    // 'shield' | 'slow' | 'double' | null
+            powerupEndTime: 0,
+            shieldUsed: false,      // shield absorbs one hit then expires
+            powerupsCollected: 0
         };
 
         let player = {
             x: 50, y: 0, width: 20, height: 20,
             velocityY: 0, groundY: 0,
-            jumpPower: -12,  // Сила прыжка (более плавная)
-            gravity: 0.5     // Гравитация (более реалистичная)
+            jumpPower: -12,
+            gravity: 0.5
         };
 
-        let obstacles = [], bonuses = [];
-        let lastObstacleTime = 0, lastBonusTime = 0;
-        let nextObstacleDelay = 0; // Случайная задержка до следующего препятствия
+        let obstacles = [], bonuses = [], powerupItems = [], particles = [];
+        let lastObstacleTime = 0, lastBonusTime = 0, lastPowerupTime = 0;
+        let nextObstacleDelay = 0;
+
+        // ========== PARTICLES ==========
+        function spawnParticles(x, y, color, count) {
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x, y,
+                    vx: (Math.random() - 0.5) * 4,
+                    vy: (Math.random() - 0.5) * 4 - 2,
+                    life: 1.0,
+                    decay: 0.05 + Math.random() * 0.05,
+                    size: 3 + Math.random() * 3,
+                    color
+                });
+            }
+        }
+
+        function updateParticles() {
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.15;
+                p.life -= p.decay;
+                if (p.life <= 0) particles.splice(i, 1);
+            }
+        }
+
+        function renderParticles(ctx) {
+            particles.forEach(p => {
+                ctx.globalAlpha = p.life;
+                ctx.fillStyle = p.color;
+                ctx.fillRect(p.x, p.y, p.size, p.size);
+            });
+            ctx.globalAlpha = 1.0;
+        }
+
+        // ========== POWER-UP HELPERS ==========
+        function activatePowerup(type) {
+            gameState.activePowerup = type;
+            gameState.powerupEndTime = Date.now() + POWERUPS[type].duration;
+            gameState.shieldUsed = false;
+            gameState.powerupsCollected++;
+            updatePowerupUI();
+        }
+
+        function updatePowerupUI() {
+            const stat = document.getElementById('powerupStat');
+            const p = gameState.activePowerup;
+            if (!p) {
+                stat.style.display = 'none';
+                stat.className = 'stat';
+                return;
+            }
+            const pu = POWERUPS[p];
+            const remaining = Math.max(0, Math.ceil((gameState.powerupEndTime - Date.now()) / 1000));
+            stat.style.display = '';
+            stat.textContent = `${pu.emoji} ${pu.label} ${remaining}с`;
+            stat.className = `stat ${p}-active`;
+        }
+
+        function tickPowerup() {
+            if (!gameState.activePowerup) return;
+            if (Date.now() >= gameState.powerupEndTime) {
+                gameState.activePowerup = null;
+                updatePowerupUI();
+            } else {
+                updatePowerupUI();
+            }
+        }
 
         // ========== INIT ==========
         function init() {
             preloadAssets().catch(err => console.error('Ошибка загрузки ресурсов:', err));
             buildCareerButtons();
+            updateGlobalHighScore();
+        }
+
+        function updateGlobalHighScore() {
+            document.getElementById('globalHighscore').textContent = `🏆 РЕКОРД: ${getGlobalHighScore()}`;
         }
 
         function buildCareerButtons() {
@@ -623,7 +792,13 @@ tg.expand(); // Команда, чтобы игра открылась на по
             for (let [key, career] of Object.entries(CAREERS)) {
                 const btn = document.createElement('button');
                 btn.className = 'career-btn';
-                btn.innerHTML = `<div class="career-emoji">${career.emoji}</div><div class="career-name">${career.name}</div><div class="career-diff">Сложн: ${(career.difficulty * 100).toFixed(0)}%</div>`;
+                const best = getHighScore(key);
+                btn.innerHTML = `
+                    <div class="career-emoji">${career.emoji}</div>
+                    <div class="career-name">${career.name}</div>
+                    <div class="career-diff">Сложн: ${(career.difficulty * 100).toFixed(0)}%</div>
+                    <div class="career-best">Рекорд: ${best}</div>
+                `;
                 btn.onclick = () => showWarning(key);
                 grid.appendChild(btn);
             }
@@ -638,6 +813,9 @@ tg.expand(); // Команда, чтобы игра открылась на по
         }
 
         function backToMenu() {
+            gameState.gameActive = false;
+            buildCareerButtons();
+            updateGlobalHighScore();
             switchScreen('menu');
         }
 
@@ -649,54 +827,35 @@ tg.expand(); // Команда, чтобы игра открылась на по
 
         // ========== GAME ==========
         function isMobile() {
-            return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || 
+            return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
                    (window.innerWidth <= 768);
         }
 
         function initCanvas() {
             const container = document.getElementById('gameCanvas');
             if (!container) return;
-            
+
             const isMobileDevice = isMobile();
             const isLandscape = window.innerWidth > window.innerHeight;
-            
-            // Функция для расчета и установки размеров canvas
+
             function calculateCanvasSize() {
                 const containerRect = container.getBoundingClientRect();
-                
-                // Адаптивные размеры для разных устройств
                 let w, h;
                 if (isMobileDevice) {
-                    // Для мобильных: используем весь доступный размер контейнера
                     w = Math.floor(containerRect.width) || Math.floor(window.innerWidth);
-                    // Используем реальную высоту контейнера (flex: 1 занимает все доступное пространство)
                     h = Math.floor(containerRect.height) || Math.floor(window.innerHeight * 0.75);
-                    
-                    // Убеждаемся, что используем максимум доступного пространства
-                    if (isLandscape) {
-                        // Альбомная ориентация - минимум 150px
-                        h = Math.max(150, h);
-                    } else {
-                        // Портретная ориентация - минимум 200px
-                        h = Math.max(200, h);
-                    }
+                    h = isLandscape ? Math.max(150, h) : Math.max(200, h);
                 } else {
-                    // Для десктопов: используем размеры контейнера
                     w = Math.min(Math.floor(containerRect.width - 30), 800);
                     h = Math.min(Math.floor(containerRect.height - 30), 400);
                 }
-                
-                // Минимальные размеры для корректной работы
                 w = Math.max(w, 200);
                 h = Math.max(h, 150);
-                
                 return { w, h };
             }
-            
-            // Получаем размеры
+
             const { w, h } = calculateCanvasSize();
-            
-            // Если canvas уже существует, обновляем его размеры
+
             if (gameState.canvas) {
                 gameState.canvas.width = w;
                 gameState.canvas.height = h;
@@ -707,25 +866,17 @@ tg.expand(); // Команда, чтобы игра открылась на по
                 container.innerHTML = '';
                 container.appendChild(gameState.canvas);
             }
-            
+
             gameState.ctx = gameState.canvas.getContext('2d');
-            
-            // Оптимизация производительности для canvas
             gameState.ctx.imageSmoothingEnabled = false;
-            if (gameState.ctx.imageSmoothingQuality) {
-                gameState.ctx.imageSmoothingQuality = 'low';
-            }
-            
-            // Устанавливаем размеры canvas для отображения - используем 100% для заполнения контейнера
             gameState.canvas.style.width = '100%';
             gameState.canvas.style.height = '100%';
-            
+
             player.groundY = h * 0.7;
             player.y = player.groundY;
             player.velocityY = 0;
             player.x = 50;
-            
-            // Обновляем размеры после следующего кадра для точности
+
             requestAnimationFrame(() => {
                 const { w: newW, h: newH } = calculateCanvasSize();
                 if (gameState.canvas && (gameState.canvas.width !== newW || gameState.canvas.height !== newH)) {
@@ -746,14 +897,23 @@ tg.expand(); // Команда, чтобы игра открылась на по
             gameState.maxCombo = 0;
             gameState.gameActive = true;
             gameState.timeStart = Date.now();
-            
+            gameState.activePowerup = null;
+            gameState.powerupEndTime = 0;
+            gameState.shieldUsed = false;
+            gameState.powerupsCollected = 0;
+
             obstacles = [];
             bonuses = [];
+            powerupItems = [];
+            particles = [];
             lastObstacleTime = Date.now();
             lastBonusTime = Date.now();
-            nextObstacleDelay = 0; // Сброс задержки
-            lastFrameTime = performance.now(); // Инициализация для игрового цикла
-            
+            lastPowerupTime = Date.now();
+            nextObstacleDelay = 0;
+            lastFrameTime = performance.now();
+
+            document.getElementById('powerupStat').style.display = 'none';
+
             initCanvas();
             updateUI();
             switchScreen('game');
@@ -764,7 +924,7 @@ tg.expand(); // Команда, чтобы игра открылась на по
             document.getElementById('lives').textContent = gameState.lives;
             document.getElementById('score').textContent = gameState.score;
             document.getElementById('money').textContent = gameState.money;
-            
+
             const c = CAREERS[gameState.career];
             const levelIdx = Math.min(Math.floor(gameState.score / 5), c.levels.length - 1);
             document.getElementById('careerName').textContent = `${c.emoji} ${c.name}`;
@@ -777,92 +937,97 @@ tg.expand(); // Команда, чтобы игра открылась на по
 
         function gameLoop(currentTime) {
             if (!gameState.gameActive) return;
-            
-            // Оптимизация FPS для мобильных устройств
             const elapsed = currentTime - lastFrameTime;
             if (elapsed >= frameInterval) {
                 update();
                 render();
                 lastFrameTime = currentTime - (elapsed % frameInterval);
             }
-            
             requestAnimationFrame(gameLoop);
         }
 
         function update() {
             const c = CAREERS[gameState.career];
             const canv = gameState.canvas;
-            
+            const now = Date.now();
+
+            // POWER-UP TICK
+            tickPowerup();
+
+            // Current speed (slow powerup halves obstacle speed)
+            const slowActive = gameState.activePowerup === 'slow';
+            const effectiveSpeed = slowActive ? gameState.speed * 0.45 : gameState.speed;
+
             // PHYSICS
             player.y += player.velocityY;
             if (player.y < player.groundY) {
-                player.velocityY += player.gravity; // Используем настраиваемую гравитацию
+                player.velocityY += player.gravity;
             } else {
                 player.y = player.groundY;
                 player.velocityY = 0;
             }
-            
-            // SPAWN OBSTACLES (с рандомными интервалами)
+
+            // PARTICLES
+            updateParticles();
+
+            // SPAWN OBSTACLES
             const baseInterval = 1500 / c.difficulty;
-            const randomVariation = baseInterval * 0.6; // ±60% вариация
-            const minInterval = baseInterval * 0.4; // Минимальный интервал
-            const maxInterval = baseInterval * 1.6; // Максимальный интервал
-            
+            const minInterval = baseInterval * 0.4;
+            const maxInterval = baseInterval * 1.6;
             if (nextObstacleDelay === 0) {
-                // Генерируем новый случайный интервал
                 nextObstacleDelay = minInterval + Math.random() * (maxInterval - minInterval);
             }
-            
-            if (Date.now() - lastObstacleTime > nextObstacleDelay) {
+            if (now - lastObstacleTime > nextObstacleDelay) {
                 const type = c.obstacles[Math.floor(Math.random() * c.obstacles.length)];
-                obstacles.push({
-                    x: canv.width,
-                    type: type,
-                    width: 32,
-                    height: 32
-                });
-                lastObstacleTime = Date.now();
-                nextObstacleDelay = 0; // Сброс для следующего случайного интервала
+                obstacles.push({ x: canv.width, type, width: 32, height: 32 });
+                lastObstacleTime = now;
+                nextObstacleDelay = 0;
             }
-            
-            // SPAWN BONUSES
-            if (Date.now() - lastBonusTime > (4000 + Math.random() * 3000)) {
-                // Вычисляем максимальную высоту прыжка
-                // Максимальная высота = (jumpPower²) / (2 * gravity)
-                // Используем Math.abs, так как jumpPower отрицательный
+
+            // SPAWN COINS
+            if (now - lastBonusTime > (4000 + Math.random() * 3000)) {
                 const jumpSpeed = Math.abs(player.jumpPower);
                 const maxJumpHeight = (jumpSpeed * jumpSpeed) / (2 * player.gravity);
-                
-                // Монетки размещаем в пределах досягаемости прыжка
-                // В системе координат canvas Y увеличивается вниз, поэтому:
-                // - groundY - это позиция земли (большое значение)
-                // - Монетки должны быть выше, то есть с меньшим Y
-                // Минимальная высота: чуть выше земли (groundY - 30)
-                // Максимальная высота: 85% от максимальной высоты прыжка (чтобы было легче достать)
-                const minHeight = player.groundY - 30; // Чуть выше земли
-                const maxHeight = player.groundY - maxJumpHeight * 0.85; // 85% от максимальной высоты прыжка
-                
-                // Генерируем случайную высоту в этом диапазоне
+                const minHeight = player.groundY - 30;
+                const maxHeight = player.groundY - maxJumpHeight * 0.85;
                 const bonusY = maxHeight + Math.random() * (minHeight - maxHeight);
-                
-                bonuses.push({
-                    x: canv.width,
-                    y: bonusY
-                });
-                lastBonusTime = Date.now();
+                bonuses.push({ x: canv.width, y: bonusY });
+                lastBonusTime = now;
             }
-            
+
+            // SPAWN POWER-UPS (every 12–20 seconds)
+            if (now - lastPowerupTime > (12000 + Math.random() * 8000)) {
+                const types = Object.keys(POWERUPS);
+                const type = types[Math.floor(Math.random() * types.length)];
+                const jumpSpeed = Math.abs(player.jumpPower);
+                const maxJumpHeight = (jumpSpeed * jumpSpeed) / (2 * player.gravity);
+                const puY = player.groundY - maxJumpHeight * (0.3 + Math.random() * 0.5);
+                powerupItems.push({ x: canv.width, y: puY, type, pulse: 0 });
+                lastPowerupTime = now;
+            }
+
             // UPDATE OBSTACLES
             for (let i = obstacles.length - 1; i >= 0; i--) {
-                obstacles[i].x -= gameState.speed * 3;
+                obstacles[i].x -= effectiveSpeed * 3;
                 const obsTop = player.groundY - obstacles[i].height;
-                
-                if (player.x + player.width > obstacles[i].x && 
+
+                if (player.x + player.width > obstacles[i].x &&
                     player.x < obstacles[i].x + obstacles[i].width &&
                     player.y > obsTop - 5 &&
                     player.y < player.groundY + 5) {
+
+                    // Shield absorbs hit
+                    if (gameState.activePowerup === 'shield') {
+                        spawnParticles(obstacles[i].x, player.groundY - obstacles[i].height / 2, '#00BFFF', 12);
+                        gameState.activePowerup = null; // shield consumed
+                        updatePowerupUI();
+                        obstacles.splice(i, 1);
+                        continue;
+                    }
+
                     gameState.lives--;
                     gameState.combo = 0;
+                    spawnParticles(player.x + 10, player.y - 10, '#FF4444', 10);
                     if (gameState.lives <= 0) {
                         endGame();
                         return;
@@ -876,75 +1041,108 @@ tg.expand(); // Команда, чтобы игра открылась на по
                     obstacles.splice(i, 1);
                 }
             }
-            
-            // UPDATE BONUSES
+
+            // UPDATE COINS
             for (let i = bonuses.length - 1; i >= 0; i--) {
-                bonuses[i].x -= gameState.speed * 3;
-                
+                bonuses[i].x -= effectiveSpeed * 3;
+
                 if (player.x + player.width > bonuses[i].x &&
                     player.x < bonuses[i].x + 15 &&
                     player.y + player.height > bonuses[i].y - 15 &&
                     player.y < bonuses[i].y + 15) {
-                    gameState.money += Math.floor(10 * c.moneyMulti);
+
+                    const multiplier = (gameState.activePowerup === 'double') ? 2 : 1;
+                    const earned = Math.floor(10 * c.moneyMulti * multiplier);
+                    gameState.money += earned;
                     gameState.combo++;
+                    spawnParticles(bonuses[i].x + 8, bonuses[i].y, '#FFD700', 8);
                     bonuses.splice(i, 1);
                 } else if (bonuses[i].x < -50) {
                     bonuses.splice(i, 1);
                 }
             }
-            
+
+            // UPDATE POWER-UP ITEMS
+            for (let i = powerupItems.length - 1; i >= 0; i--) {
+                powerupItems[i].x -= effectiveSpeed * 3;
+                powerupItems[i].pulse = (powerupItems[i].pulse + 0.12) % (Math.PI * 2);
+
+                if (player.x + player.width > powerupItems[i].x &&
+                    player.x < powerupItems[i].x + 20 &&
+                    player.y + player.height > powerupItems[i].y - 12 &&
+                    player.y < powerupItems[i].y + 12) {
+
+                    const puType = powerupItems[i].type;
+                    spawnParticles(powerupItems[i].x + 10, powerupItems[i].y, POWERUPS[puType].color, 14);
+                    activatePowerup(puType);
+                    powerupItems.splice(i, 1);
+                } else if (powerupItems[i].x < -50) {
+                    powerupItems.splice(i, 1);
+                }
+            }
+
             updateUI();
         }
 
         function render() {
             const ctx = gameState.ctx;
             const canv = gameState.canvas;
-            
-            // Белый фон
+
+            // Background
             ctx.fillStyle = '#FFFFFF';
             ctx.fillRect(0, 0, canv.width, canv.height);
-            
-            // Линия земли
+
+            // Ground
             ctx.strokeStyle = '#999999';
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(0, player.groundY);
             ctx.lineTo(canv.width, player.groundY);
             ctx.stroke();
-            
+
+            // Shield aura around player
+            if (gameState.activePowerup === 'shield') {
+                ctx.strokeStyle = '#00BFFF';
+                ctx.lineWidth = 2;
+                ctx.globalAlpha = 0.7 + 0.3 * Math.sin(Date.now() / 150);
+                ctx.beginPath();
+                ctx.arc(player.x + 10, player.y - 9, 16, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.globalAlpha = 1.0;
+            }
+
             // DRAW PLAYER
-            ctx.fillStyle = '#000000';
+            const playerColor = gameState.activePowerup === 'slow' ? '#AA00FF' :
+                                gameState.activePowerup === 'double' ? '#FF6600' : '#000000';
+            ctx.fillStyle = playerColor;
             ctx.fillRect(player.x + 8, player.y - 18, 4, 4);
             ctx.fillStyle = '#FFFFFF';
             ctx.fillRect(player.x + 9, player.y - 17, 1, 1);
-            ctx.fillStyle = '#000000';
+            ctx.fillStyle = playerColor;
             ctx.fillRect(player.x + 8, player.y - 13, 4, 3);
             ctx.fillRect(player.x + 7, player.y - 10, 6, 5);
             ctx.fillRect(player.x + 7, player.y - 5, 2, 1);
             ctx.fillRect(player.x + 11, player.y - 5, 2, 1);
-            
+
             // OBSTACLES
             obstacles.forEach(obs => {
                 const img = loadedImages[obs.type];
                 if (img && img.complete && img.naturalWidth > 0) {
-                    // Изображение успешно загружено из assets/obstacles
                     ctx.drawImage(img, obs.x, player.groundY - obs.height, obs.width, obs.height);
                 } else {
-                    // Fallback: рисуем простой прямоугольник, если изображение не загрузилось
                     ctx.fillStyle = '#FF6B6B';
                     ctx.strokeStyle = '#000000';
                     ctx.lineWidth = 2;
                     ctx.fillRect(obs.x, player.groundY - obs.height, obs.width, obs.height);
                     ctx.strokeRect(obs.x, player.groundY - obs.height, obs.width, obs.height);
-                    // Показываем тип препятствия текстом
                     ctx.fillStyle = '#000000';
                     ctx.font = 'bold 8px Courier';
                     ctx.textAlign = 'center';
                     ctx.fillText(obs.type.substring(0, 3), obs.x + obs.width / 2, player.groundY - obs.height / 2);
                 }
             });
-            
-            // BONUSES
+
+            // COINS
             bonuses.forEach(bonus => {
                 ctx.fillStyle = '#FFD700';
                 ctx.strokeStyle = '#FFA500';
@@ -959,14 +1157,49 @@ tg.expand(); // Команда, чтобы игра открылась на по
                 ctx.textBaseline = 'middle';
                 ctx.fillText('$', bonus.x + 8, bonus.y);
             });
-            
+
+            // POWER-UP ITEMS
+            powerupItems.forEach(pu => {
+                const cfg = POWERUPS[pu.type];
+                const pulse = 1 + 0.15 * Math.sin(pu.pulse);
+                const r = 11 * pulse;
+
+                ctx.shadowColor = cfg.color;
+                ctx.shadowBlur = 8;
+                ctx.fillStyle = cfg.color;
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(pu.x + 10, pu.y, r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+
+                ctx.font = `${Math.floor(13 * pulse)}px Arial`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillText(cfg.emoji, pu.x + 10, pu.y);
+            });
+
+            // PARTICLES
+            renderParticles(ctx);
+
+            // HUD
             ctx.fillStyle = '#000000';
             ctx.font = 'bold 10px Courier';
             ctx.textAlign = 'left';
+            ctx.textBaseline = 'alphabetic';
             ctx.fillText(`Score: ${gameState.score}`, 10, 20);
             if (gameState.combo > 1) {
                 ctx.fillStyle = '#00AA00';
                 ctx.fillText(`COMBO x${gameState.combo}`, 10, 35);
+            }
+
+            // Slow-motion tint overlay
+            if (gameState.activePowerup === 'slow') {
+                ctx.fillStyle = 'rgba(170, 0, 255, 0.05)';
+                ctx.fillRect(0, 0, canv.width, canv.height);
             }
         }
 
@@ -975,28 +1208,34 @@ tg.expand(); // Команда, чтобы игра открылась на по
             const elapsed = Math.floor((Date.now() - gameState.timeStart) / 1000);
             const c = CAREERS[gameState.career];
             const quote = c.quotes[Math.floor(Math.random() * c.quotes.length)];
-            
+            const isNewRecord = saveHighScore(gameState.career, gameState.score);
+
+            const recordLine = isNewRecord
+                ? `<div class="stat-line new-record"><span>🏆 НОВЫЙ РЕКОРД!</span><span>${gameState.score}</span></div>`
+                : `<div class="stat-line"><span>Лучший результат:</span><span>${getHighScore(gameState.career)}</span></div>`;
+
             document.getElementById('gameoverStats').innerHTML = `
+                ${recordLine}
                 <div class="stat-line"><span>Карьера:</span><span>${c.emoji} ${c.name}</span></div>
                 <div class="stat-line"><span>Препятствий:</span><span>${gameState.score}</span></div>
                 <div class="stat-line"><span>Макс комбо:</span><span>🔥 ${gameState.maxCombo}</span></div>
                 <div class="stat-line"><span>Время:</span><span>${elapsed}с</span></div>
                 <div class="stat-line"><span>Заработок:</span><span>💰 $${gameState.money}</span></div>
+                <div class="stat-line"><span>Бонусов поймано:</span><span>⚡ ${gameState.powerupsCollected}</span></div>
             `;
-            
+
             document.getElementById('gameoverQuote').textContent = `"${quote}"`;
             switchScreen('gameover');
         }
 
         // ========== INPUT ==========
         let lastJumpTime = 0;
-        const jumpCooldown = 50; // Защита от множественных прыжков (50ms)
+        const jumpCooldown = 50;
 
         function handleJump() {
             if (!gameState.gameActive) return false;
             const now = Date.now();
-            if (now - lastJumpTime < jumpCooldown) return false; // Защита от спама
-            
+            if (now - lastJumpTime < jumpCooldown) return false;
             if (player.y >= player.groundY - 1) {
                 player.velocityY = player.jumpPower;
                 lastJumpTime = now;
@@ -1006,40 +1245,31 @@ tg.expand(); // Команда, чтобы игра открылась на по
         }
 
         document.addEventListener('keydown', (e) => {
-            if ((e.key === ' ' || e.code === 'Space')) {
-                e.preventDefault(); // Предотвращаем скролл страницы
+            if (e.key === ' ' || e.code === 'Space') {
+                e.preventDefault();
                 handleJump();
             }
         });
 
         document.addEventListener('mousedown', (e) => {
             if (!gameState.gameActive || !gameState.canvas) return;
-            // Проверяем, что клик был по canvas или игровой области
             const rect = gameState.canvas.getBoundingClientRect();
             const clickX = e.clientX - rect.left;
             const clickY = e.clientY - rect.top;
-            
             if (clickX >= 0 && clickX <= rect.width && clickY >= 0 && clickY <= rect.height) {
                 handleJump();
             }
         });
 
-        // Оптимизированная обработка касаний для мобильных
-        let touchStartY = 0;
-        let touchStartTime = 0;
-        let isTouchActive = false;
-        
+        let touchStartY = 0, touchStartTime = 0, isTouchActive = false;
+
         document.addEventListener('touchstart', (e) => {
             if (!gameState.gameActive) return;
-            
-            // Предотвращаем скролл и зум только в игровой области
             const rect = gameState.canvas ? gameState.canvas.getBoundingClientRect() : null;
             if (rect) {
                 const touch = e.touches[0];
                 const touchX = touch.clientX - rect.left;
                 const touchY = touch.clientY - rect.top;
-                
-                // Если касание в области canvas, предотвращаем стандартное поведение
                 if (touchX >= 0 && touchX <= rect.width && touchY >= 0 && touchY <= rect.height) {
                     e.preventDefault();
                     touchStartY = touch.clientY;
@@ -1048,13 +1278,11 @@ tg.expand(); // Команда, чтобы игра открылась на по
                     handleJump();
                 }
             } else {
-                // Если canvas еще не создан, просто предотвращаем стандартное поведение
                 e.preventDefault();
                 handleJump();
             }
         }, { passive: false });
 
-        // Предотвращаем зум при двойном касании
         let lastTouchEnd = 0;
         document.addEventListener('touchend', (e) => {
             const now = Date.now();
@@ -1062,69 +1290,32 @@ tg.expand(); // Команда, чтобы игра открылась на по
                 e.preventDefault();
                 isTouchActive = false;
             }
-            // Предотвращаем двойной тап для зума
-            if (now - lastTouchEnd < 300) {
-                e.preventDefault();
-            }
+            if (now - lastTouchEnd < 300) e.preventDefault();
             lastTouchEnd = now;
         }, { passive: false });
-        
-        document.addEventListener('touchcancel', (e) => {
-            if (gameState.gameActive) {
-                isTouchActive = false;
-            }
-        }, { passive: false });
 
-        // Предотвращаем контекстное меню на мобильных
-        document.addEventListener('contextmenu', (e) => {
-            if (gameState.gameActive) {
-                e.preventDefault();
-            }
-        });
+        document.addEventListener('touchcancel', () => { isTouchActive = false; }, { passive: false });
+        document.addEventListener('contextmenu', (e) => { if (gameState.gameActive) e.preventDefault(); });
 
-        // ========== RESIZE HANDLER ==========
+        // ========== RESIZE ==========
         let resizeTimeout;
-        let lastOrientation = window.orientation !== undefined ? window.orientation : 
-                             (window.innerWidth > window.innerHeight ? 90 : 0);
-        
         function handleResize() {
             clearTimeout(resizeTimeout);
             resizeTimeout = setTimeout(() => {
-                // Определяем изменение ориентации
-                const currentOrientation = window.orientation !== undefined ? window.orientation : 
-                                          (window.innerWidth > window.innerHeight ? 90 : 0);
-                
-                if (gameState.gameActive && gameState.canvas) {
-                    // Переинициализируем canvas при изменении размера или ориентации
-                    initCanvas();
-                }
-                
-                lastOrientation = currentOrientation;
-            }, 250); // Debounce для оптимизации
+                if (gameState.gameActive && gameState.canvas) initCanvas();
+            }, 250);
         }
-        
         window.addEventListener('resize', handleResize);
-        window.addEventListener('orientationchange', () => {
-            // Дополнительная задержка для ориентации, так как браузеру нужно время на пересчет
-            setTimeout(handleResize, 500);
-        });
-        
-        // Обработка изменения видимости viewport на мобильных (когда появляется/скрывается адресная строка)
+        window.addEventListener('orientationchange', () => setTimeout(handleResize, 500));
+
         let lastViewportHeight = window.innerHeight;
-        function handleViewportChange() {
+        window.addEventListener('resize', () => {
             const currentHeight = window.innerHeight;
-            if (Math.abs(currentHeight - lastViewportHeight) > 50) {
-                // Значительное изменение высоты (скорее всего адресная строка)
-                if (gameState.gameActive && gameState.canvas) {
-                    setTimeout(() => {
-                        initCanvas();
-                    }, 100);
-                }
+            if (Math.abs(currentHeight - lastViewportHeight) > 50 && gameState.gameActive && gameState.canvas) {
+                setTimeout(initCanvas, 100);
             }
             lastViewportHeight = currentHeight;
-        }
-        
-        window.addEventListener('resize', handleViewportChange);
+        });
 
         // ========== START ==========
         init();
